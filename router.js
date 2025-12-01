@@ -1,0 +1,18 @@
+const express = require('express') 
+const router  = express.Router()
+const userController = require('./userController')
+const productController = require('./productController')
+const orderController = require('./orderController')
+const multerMiddleware = require('./multerMiddleware')
+const jwtMiddleware = require('./jwtMiddleware')
+router.post('/register' , userController.registerUserController)
+router.post('/login' ,userController.loginUserController)
+router.post('/add-product',jwtMiddleware,multerMiddleware.single('image'),productController.addProductController)
+router.get('/get-product',productController.getAllProductController)
+router.get('/getOne-product/:id',productController.getProductControllerbyId)
+router.post('/new-order',jwtMiddleware,orderController.newOrderController)
+router.get('/get-order',jwtMiddleware,orderController.getAllOrdersController)
+router.put('/confirm-order/:id',jwtMiddleware,orderController.confirmOrderController)
+router.delete('/deleteProduct/:id',jwtMiddleware,productController.deleteProductController)
+
+module.exports = router
